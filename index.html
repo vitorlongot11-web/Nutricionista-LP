@@ -30,6 +30,7 @@
   --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
   --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.2,.7,.1,1);
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -156,9 +157,14 @@ h1 .gold{color:var(--gold)}
 .step .txt .no{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--gold);letter-spacing:.08em}
 .step .txt h3{font-size:clamp(2.1rem,4vw,3.3rem);margin:6px 0 14px}
 .step .txt p{max-width:44ch}
-.viz{position:relative;aspect-ratio:1/.82;max-width:520px;width:100%;justify-self:end;padding:1px;background:linear-gradient(135deg,rgba(201,166,107,.75),rgba(201,166,107,.06) 45%,rgba(201,166,107,.5));clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
-.viz-in{position:absolute;inset:1px;background:linear-gradient(160deg,var(--bg3),var(--bg2));clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:16px}
-.viz small{font-size:.78rem;color:var(--gold-soft);font-weight:600;letter-spacing:.04em}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spin{to{--ang:360deg}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(var(--bobr,2deg))}}
+.viz{position:relative;width:100%;max-width:520px;justify-self:end;aspect-ratio:1/.8;border-radius:6px 52px 6px 6px;background:linear-gradient(160deg,#17331f,#0c1a11 75%);isolation:isolate;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.viz::before,.dossie::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),rgba(201,166,107,.22) 0 62%,var(--gold-soft) 80%,rgba(201,166,107,.22) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 7s linear infinite;pointer-events:none;z-index:3}
+.viz::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--noise);opacity:.08;mix-blend-mode:overlay;pointer-events:none;z-index:2}
+.viz-in{position:absolute;inset:0;padding:clamp(18px,3vh,34px) clamp(18px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.8vh,16px);z-index:1;min-height:0}
+.viz small{font-size:.78rem;color:var(--gold-soft);font-weight:700;letter-spacing:.04em}
 /* viz 1 */
 .row-bar{display:grid;gap:8px}
 .row-bar span{font-size:.95rem;font-weight:600;color:var(--on-dark)}
@@ -167,7 +173,10 @@ h1 .gold{color:var(--gold)}
 .js .step:not(.is-active) .row-bar i b{transform:scaleX(0)}
 .row-bar:nth-child(2) i b{transition-delay:.12s}.row-bar:nth-child(3) i b{transition-delay:.24s}.row-bar:nth-child(4) i b{transition-delay:.36s}.row-bar:nth-child(5) i b{transition-delay:.48s}
 /* svg viz */
-.viz svg{width:100%;height:auto;max-height:100%}
+.viz svg{width:100%;height:auto;max-height:100%;min-height:0}
+.viz .center{flex:1;min-height:0}
+.viz .center svg{height:100%;max-height:100%}
+.viz .center .donut{filter:drop-shadow(0 0 24px rgba(201,166,107,.25))}
 .donut circle.seg{fill:none;stroke-width:22;transition:stroke-dasharray 1.4s var(--ease)}
 .js .step:not(.is-active) .donut circle.seg{stroke-dasharray:0 440!important}
 .dn-t{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.06em}
@@ -183,19 +192,21 @@ h1 .gold{color:var(--gold)}
 .js .step:not(.is-active) .ring{stroke-dashoffset:440}
 .tick{stroke-dasharray:80;stroke-dashoffset:0;transition:stroke-dashoffset .8s var(--ease) 1.2s}
 .js .step:not(.is-active) .tick{stroke-dashoffset:80}
-.viz .center{display:grid;place-items:center;gap:12px;text-align:center}
+.viz .center{display:grid;place-items:center;gap:12px;text-align:center;grid-template-rows:minmax(0,1fr) auto}
 
 /* pinned mode (desktop) */
-.metodo.is-pinned{padding:0;height:420vh}
-.metodo.is-pinned .sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:104px 0 34px}
+.metodo.is-pinned{padding:0;height:380vh}
+.metodo.is-pinned .sticky{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(6px,1.6vh,22px);padding:clamp(72px,11vh,104px) 0 clamp(14px,3vh,34px)}
 .metodo.is-pinned .head{margin-block:0}
-.metodo.is-pinned .head h2{font-size:clamp(2.2rem,4vw,3.6rem);max-width:none}
-.metodo.is-pinned .steps{position:relative;display:block}
-.metodo.is-pinned .step{position:absolute;inset:0 var(--pad);opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .6s}
-.metodo.is-pinned .step.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease) .15s,transform .7s var(--ease) .15s,visibility 0s}
+.metodo.is-pinned .head h2{font-size:clamp(1.9rem,min(4vw,7vh),3.4rem);max-width:none}
+.metodo.is-pinned .steps{position:relative;display:block;min-height:0;padding:0}
+.metodo.is-pinned .step{position:absolute;inset:0 var(--pad);grid-template-rows:minmax(0,1fr);opacity:0;visibility:hidden;will-change:transform,opacity}
+.metodo.is-pinned .step .txt h3{font-size:clamp(1.8rem,min(3.6vw,7vh),3.1rem);margin:4px 0 clamp(8px,1.6vh,14px)}
+.metodo.is-pinned .step .txt p{font-size:clamp(.95rem,2vh,1.0625rem)}
+.metodo.is-pinned .viz{aspect-ratio:auto;height:min(100%,470px)}
 .rail{display:none}
 .metodo.is-pinned .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
-.rail button{text-align:left;padding-top:14px;font-weight:700;font-size:.95rem;color:var(--on-dark-2);position:relative;transition:color .3s}
+.rail button{text-align:left;padding-top:12px;font-weight:700;font-size:.95rem;color:var(--on-dark-2);position:relative;transition:color .3s}
 .rail button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(241,236,225,.14)}
 .rail button::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--gold);transform:scaleX(var(--f,0));transform-origin:left}
 .rail button.on{color:var(--on-dark)}
@@ -206,29 +217,43 @@ h1 .gold{color:var(--gold)}
 
 /* dossie */
 .paraquem{padding:clamp(70px,10vw,140px) 0}
-.paraquem .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,56px)}
+.paraquem .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(48px,6vw,80px)}
 .paraquem .head h2{max-width:12ch}
 .paraquem .head p{max-width:38ch}
-.grid-d{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,24px)}
-.dossie{--r:0deg;position:relative;padding:1px;background:linear-gradient(135deg,rgba(201,166,107,.85),rgba(201,166,107,.08) 42%,rgba(201,166,107,.55));clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);transition:transform .45s var(--ease)}
-.dossie:hover{transform:translateY(-6px)}
-.dossie .in{position:relative;height:100%;min-height:330px;padding:clamp(24px,3vw,38px);background:linear-gradient(165deg,var(--bg3),var(--bg2) 60%);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);overflow:hidden;display:flex;flex-direction:column;color:var(--on-dark)}
-.dossie .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(227,203,156,.14) 50%,transparent 65%);transform:translateX(-110%);transition:transform .9s var(--ease);pointer-events:none}
-.dossie:hover .in::after{transform:translateX(110%)}
-.dossie .ico{width:46px;height:46px;color:var(--gold);margin-bottom:auto}
-.dossie h3{margin-top:30px;color:var(--on-dark);max-width:12ch}
+.grid-d{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(56px,6vw,84px) clamp(14px,2vw,24px)}
+.dossie{position:relative;min-height:clamp(380px,48vh,450px);border-radius:6px 56px 6px 6px;isolation:isolate;color:var(--on-dark);transition:transform .6s var(--ease)}
+.dossie:hover{transform:translateY(-8px)}
+.dossie:nth-child(2)::before{animation-delay:-2s}.dossie:nth-child(3)::before{animation-delay:-4s}.dossie:nth-child(4)::before{animation-delay:-6s}
+.dossie .bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:-1;background:linear-gradient(160deg,#18351f,#0b1810 72%);box-shadow:0 40px 70px -40px rgba(10,21,13,.9)}
+.dossie .bg .glow{position:absolute;width:75%;aspect-ratio:1;right:-12%;top:-20%;background:radial-gradient(circle,rgba(201,166,107,.38),transparent 65%);transition:transform 1.2s var(--ease)}
+.dossie:hover .bg .glow{transform:scale(1.2) translate(-6%,6%)}
+.dossie .bg .grain{position:absolute;inset:0;background:var(--noise);opacity:.09;mix-blend-mode:overlay}
+.dossie .bg .ghost{position:absolute;left:22px;bottom:-.1em;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(4.6rem,9.5vw,8.6rem);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(227,203,156,.11);white-space:nowrap;transition:-webkit-text-stroke-color .6s,transform 1s var(--ease)}
+.dossie:hover .bg .ghost{-webkit-text-stroke-color:rgba(227,203,156,.32);transform:translateX(14px)}
+.dossie .in{position:relative;height:100%;min-height:inherit;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;z-index:2}
+.dossie .ico{width:48px;height:48px;color:var(--gold);margin-bottom:auto;padding:11px;border:1px solid rgba(201,166,107,.4);border-radius:14px;background:rgba(201,166,107,.08)}
+.dossie h3{margin-top:28px;color:var(--on-dark);max-width:13ch;font-size:clamp(1.9rem,3vw,2.5rem)}
 .dossie p{color:var(--on-dark-2);margin-top:10px;max-width:34ch;font-size:1rem}
-.dossie .go{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--gold-soft)}
-.dossie .go svg{width:18px;height:18px;transition:transform .3s var(--ease)}
-.dossie .go:hover svg{transform:translateX(5px)}
-.dossie .pic{position:absolute;pointer-events:none;transition:transform .7s var(--ease);filter:drop-shadow(0 20px 24px rgba(0,0,0,.5))}
-.dossie:hover .pic{transform:translateY(-8px) rotate(var(--r))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(241,236,225,.22);color:var(--on-dark);background:rgba(241,236,225,.05)}
+.dossie .go{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:800;font-size:1rem;color:var(--gold-soft);padding-top:18px;border-top:1px solid rgba(241,236,225,.12)}
+.dossie .go i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,166,107,.6);color:var(--gold);transition:background .4s var(--ease),color .4s,transform .5s var(--ease)}
+.dossie .go i svg{width:20px;height:20px}
+.dossie .go:hover i,.dossie:hover .go i{background:var(--gold);color:#1a1306;transform:rotate(-45deg)}
+.dossie .pic{position:absolute;pointer-events:none;z-index:4;will-change:transform}
+.dossie .pic img{width:100%;height:auto;animation:bob 8s ease-in-out infinite;filter:drop-shadow(0 34px 34px rgba(0,0,0,.55));transition:filter .6s}
+.dossie:hover .pic img{filter:drop-shadow(0 44px 40px rgba(0,0,0,.65)) brightness(1.06)}
+.d2 .pic img{animation-delay:-2s;--bobr:-3deg}.d3 .pic img{animation-delay:-4s;--bobr:3deg}.d4 .pic img{animation-delay:-6s}
 .d1{grid-column:span 7}.d2{grid-column:span 5}.d3{grid-column:span 5}.d4{grid-column:span 7}
-.d1 .pic{width:min(330px,50%);right:-5%;top:-3%;--r:-6deg}
-.d2 .pic{width:130px;right:2%;top:5%;--r:8deg}
-.d3 .pic{width:140px;right:0;top:3%;--r:-8deg}
-.d4 .pic{width:200px;right:-2%;top:-4%;--r:6deg}
-@media (max-width:899px){.d1,.d2,.d3,.d4{grid-column:span 12}.dossie .in{min-height:330px}.d1 .pic{width:210px}.d4 .pic{width:150px}}
+.d1 .pic{width:min(380px,54%);right:-3%;top:-13%}
+.d2 .pic{width:150px;right:6%;top:-11%}
+.d3 .pic{width:150px;right:5%;top:-10%}
+.d4 .pic{width:200px;right:3%;top:-14%}
+.js .dossie .bg{clip-path:inset(0 0 100% 0 round 6px 56px 6px 6px)}
+.js .dossie .in,.js .dossie .pic{opacity:0;transition:opacity .8s var(--ease) calc(var(--d,0ms) + .5s)}
+.js .dossie.in-view .bg{clip-path:inset(0 0 0 0 round 6px 56px 6px 6px);transition:clip-path 1.1s var(--ease) var(--d,0ms)}
+.js .dossie.in-view .in,.js .dossie.in-view .pic{opacity:1}
+@media (max-width:899px){.d1,.d2,.d3,.d4{grid-column:span 12}.dossie{min-height:400px}.d1 .pic{width:230px}.d4 .pic{width:160px}.dossie .bg .ghost{font-size:4.6rem}}
 
 /* about */
 .sobre{padding:clamp(70px,10vw,140px) 0;background:linear-gradient(180deg,var(--bg),#08110A)}
@@ -257,16 +282,22 @@ h1 .gold{color:var(--gold)}
 .dep .score .stars{margin-bottom:4px}
 .viewport{overflow:hidden}
 .track-d{display:flex;gap:clamp(14px,2vw,24px);will-change:transform}
-.card-d{flex:0 0 min(420px,84vw);background:#FBF8F1;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;gap:18px;min-height:340px;position:relative;box-shadow:0 20px 40px -26px rgba(10,21,13,.45);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
-.card-d::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold),var(--olive))}
-.card-d q{quotes:none;font-size:1.12rem;line-height:1.55;font-weight:600;color:var(--ink);flex:1}
+.card-d{flex:0 0 min(430px,84vw);background:linear-gradient(180deg,#FFFDF8,#F5EFE3);padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;gap:18px;min-height:360px;position:relative;box-shadow:0 30px 50px -30px rgba(10,21,13,.5),0 0 0 1px rgba(10,21,13,.06);border-radius:6px 48px 6px 6px;transform-origin:50% 60%;will-change:transform,opacity}
+.card-d::after{content:"\201C";position:absolute;right:26px;top:6px;font-family:var(--display);font-weight:900;font-size:8rem;line-height:1;color:rgba(201,166,107,.35);pointer-events:none}
+.card-d .stars{color:var(--gold)}
+.card-d q{quotes:none;font-size:1.12rem;line-height:1.55;font-weight:600;color:var(--ink);flex:1;position:relative;z-index:1}
 .card-d .who{display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1px solid rgba(10,21,13,.12)}
-.card-d .av{width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.3rem}
+.card-d .av{width:46px;height:46px;border-radius:50%;background:var(--bg);color:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.3rem;box-shadow:0 0 0 3px #FFFDF8,0 0 0 4px rgba(201,166,107,.7)}
 .card-d .who b{display:block;font-size:.98rem;line-height:1.2}
 .card-d .who span{font-size:.82rem;color:var(--on-light-2)}
+.card-d.cta{background:linear-gradient(160deg,#18351f,#0b1810);color:var(--on-dark);justify-content:center;gap:24px;box-shadow:0 30px 50px -30px rgba(10,21,13,.8);isolation:isolate}
+.card-d.cta::after{display:none}
+.card-d.cta::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang),rgba(201,166,107,.22) 0 62%,var(--gold-soft) 80%,rgba(201,166,107,.22) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 7s linear infinite;pointer-events:none}
+.card-d.cta q{color:var(--on-dark);font-family:var(--display);font-size:2.6rem;line-height:1;text-transform:uppercase;font-weight:800;flex:none}
 .dep:not(.is-pinned) .viewport{scroll-padding-left:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 10px;scrollbar-width:none}
 .dep:not(.is-pinned) .viewport::-webkit-scrollbar{display:none}
 .dep:not(.is-pinned) .card-d{scroll-snap-align:start}
+.dep.is-pinned .viewport{padding:30px 0 70px}
 .dep.is-pinned{padding:0;height:300vh}
 .dep.is-pinned .sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:0}
 .dep.is-pinned .track-d{padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
@@ -333,6 +364,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js .hero h1 .ln span,.js .hero .fade,.js .hero-photo{transform:none;opacity:1}
   .marquee .track{animation:none}
+  .js .dossie .bg{clip-path:none}.js .dossie .in,.js .dossie .pic{opacity:1}
+  .viz::before,.dossie::before,.card-d.cta::before{animation:none}
 }
 </style>
 </head>
@@ -516,37 +549,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     </div>
     <div class="grid-d">
 
-      <article class="dossie d1"><div class="in">
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 7 10 12 10 19a10 10 0 0 1-20 0c0-4 2-7 5-10 .5 3 2 5 4 6 1-5-1-10 1-15z"/><path d="M20 36c0-3 2-4 4-6 2 2 4 3 4 6"/></svg>
-        <img class="pic" src="img/salmao.webp" alt="" loading="lazy">
-        <h3>Emagrecimento sustentável</h3>
-        <p>Perca gordura sem passar fome e sem efeito sanfona, com um plano que cabe na sua rotina.</p>
-        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta para emagrecimento." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero emagrecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div></article>
-
-      <article class="dossie d2"><div class="in">
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v8M12 15v18M36 15v18M42 20v8M12 24h24"/></svg>
-        <img class="pic" src="img/halter.webp" alt="" loading="lazy">
-        <h3>Hipertrofia</h3>
-        <p>Calorias e proteínas calculadas para ganhar massa magra de acordo com o seu treino.</p>
-        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta para hipertrofia." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero ganhar massa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div></article>
-
-      <article class="dossie d3"><div class="in">
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 5L11 27h11l-3 16 18-24H26z"/></svg>
-        <img class="pic" src="img/abacate.webp" alt="" loading="lazy">
-        <h3>Performance esportiva</h3>
-        <p>Alimentação para render mais no treino e na competição, e se recuperar melhor.</p>
-        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta de nutrição esportiva." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero render mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div></article>
-
-      <article class="dossie d4"><div class="in">
-        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>
-        <img class="pic" src="img/brocolis.webp" alt="" loading="lazy">
-        <h3>Acompanhamento online</h3>
-        <p>Atendimento de onde você estiver, com os mesmos ajustes constantes de quem consulta no consultório.</p>
-        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta online." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero consultar online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div></article>
+      <article class="dossie d1">
+        <div class="bg"><i class="glow"></i><i class="grain"></i><span class="ghost" aria-hidden="true">Emagrecer</span></div>
+        <div class="pic" data-speed="-.05" data-rot="0"><img src="img/salmao.webp" alt="" loading="lazy"></div>
+        <div class="in">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 7 10 12 10 19a10 10 0 0 1-20 0c0-4 2-7 5-10 .5 3 2 5 4 6 1-5-1-10 1-15z"/></svg>
+          <h3>Emagrecimento sustentável</h3>
+          <p>Perca gordura sem passar fome e sem efeito sanfona, com um plano que cabe na sua rotina.</p>
+          <div class="chips"><span>Sem passar fome</span><span>Sem efeito sanfona</span></div>
+          <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta para emagrecimento." href="https://wa.me/5567992350494" target="_blank" rel="noopener"><span>Quero emagrecer</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+      </article>
+      <article class="dossie d2">
+        <div class="bg"><i class="glow"></i><i class="grain"></i><span class="ghost" aria-hidden="true">Massa</span></div>
+        <div class="pic" data-speed="-.05" data-rot="0"><img src="img/halter.webp" alt="" loading="lazy"></div>
+        <div class="in">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v8M12 15v18M36 15v18M42 20v8M12 24h24"/></svg>
+          <h3>Hipertrofia</h3>
+          <p>Calorias e proteínas calculadas para ganhar massa magra de acordo com o seu treino.</p>
+          <div class="chips"><span>Massa magra</span><span>Dieta e treino</span></div>
+          <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta para hipertrofia." href="https://wa.me/5567992350494" target="_blank" rel="noopener"><span>Quero ganhar massa</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+      </article>
+      <article class="dossie d3">
+        <div class="bg"><i class="glow"></i><i class="grain"></i><span class="ghost" aria-hidden="true">Treino</span></div>
+        <div class="pic" data-speed="-.05" data-rot="0"><img src="img/abacate.webp" alt="" loading="lazy"></div>
+        <div class="in">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 5L11 27h11l-3 16 18-24H26z"/></svg>
+          <h3>Performance esportiva</h3>
+          <p>Alimentação para render mais no treino e na competição, e se recuperar melhor.</p>
+          <div class="chips"><span>Treino</span><span>Competição</span><span>Recuperação</span></div>
+          <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta de nutrição esportiva." href="https://wa.me/5567992350494" target="_blank" rel="noopener"><span>Quero render mais</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+      </article>
+      <article class="dossie d4">
+        <div class="bg"><i class="glow"></i><i class="grain"></i><span class="ghost" aria-hidden="true">Online</span></div>
+        <div class="pic" data-speed="-.05" data-rot="0"><img src="img/brocolis.webp" alt="" loading="lazy"></div>
+        <div class="in">
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>
+          <h3>Acompanhamento online</h3>
+          <p>Atendimento de onde você estiver, com os mesmos ajustes constantes de quem consulta no consultório.</p>
+          <div class="chips"><span>De qualquer lugar</span><span>Ajustes contínuos</span></div>
+          <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta online." href="https://wa.me/5567992350494" target="_blank" rel="noopener"><span>Quero consultar online</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+      </article>
 
     </div>
   </div>
@@ -584,11 +630,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       </div>
     </div>
     <div class="viewport" id="vp"><div class="track-d" id="trk">
-      <article class="card-d"><q>Minha experiência está sendo excelente! A dieta é maravilhosa, muito bem elaborada e diversificada, o que facilita muito manter a constância no dia a dia.</q><div class="who"><div class="av">L</div><div><b>Leandro Lima</b><span>Avaliação no Google</span></div></div></article>
-      <article class="card-d"><q>Meu melhor resultado até hoje foi com esse acompanhamento nutricional. Superou minhas expectativas.</q><div class="who"><div class="av">P</div><div><b>Patricia Lenis</b><span>Avaliação no Google</span></div></div></article>
-      <article class="card-d"><q>Atendimento personalizado e acompanhamento constante, sempre presente, ajustando e orientando quando necessário.</q><div class="who"><div class="av">P</div><div><b>Priscilla Nishi</b><span>Avaliação no Google</span></div></div></article>
-      <article class="card-d"><q>Faço acompanhamento nutricional online e estou gostando muito dos resultados.</q><div class="who"><div class="av">G</div><div><b>Paciente online</b><span>Avaliação no Google</span></div></div></article>
-      <article class="card-d" style="background:var(--bg);color:var(--on-dark);justify-content:center;gap:22px"><q style="color:var(--on-dark);font-family:var(--display);font-size:2.4rem;line-height:1;text-transform:uppercase;font-weight:800">O próximo resultado pode ser o seu.</q><a class="btn green" style="--bgc:var(--gold);--fg:#1a1306;align-self:flex-start" data-wa="Olá, Luis! Vi os depoimentos no site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Agendar consulta
+      <article class="card-d"><div class="stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg></div><q>Minha experiência está sendo excelente! A dieta é maravilhosa, muito bem elaborada e diversificada, o que facilita muito manter a constância no dia a dia.</q><div class="who"><div class="av">L</div><div><b>Leandro Lima</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d"><div class="stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg></div><q>Meu melhor resultado até hoje foi com esse acompanhamento nutricional. Superou minhas expectativas.</q><div class="who"><div class="av">P</div><div><b>Patricia Lenis</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d"><div class="stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg></div><q>Atendimento personalizado e acompanhamento constante, sempre presente, ajustando e orientando quando necessário.</q><div class="who"><div class="av">P</div><div><b>Priscilla Nishi</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d"><div class="stars" aria-label="5 estrelas"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg></div><q>Faço acompanhamento nutricional online e estou gostando muito dos resultados.</q><div class="who"><div class="av">G</div><div><b>Paciente online</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d cta"><q>O próximo resultado pode ser o seu.</q><a class="btn" style="align-self:flex-start" data-wa="Olá, Luis! Vi os depoimentos no site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Agendar consulta
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
     </div></div>
   </div>
@@ -699,41 +745,91 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   })},{threshold:.6});
   document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=fmt(0,parseInt(el.dataset.dec||0,10));cio.observe(el)});
 
-  /* method */
+  /* method + testimonials (pinned, scroll-linked and smoothed) */
   var metodo=document.getElementById('metodo');
   var steps=[].slice.call(document.querySelectorAll('#steps .step'));
   var railBtns=[].slice.call(document.querySelectorAll('#rail button'));
-  var pinned=false;
   var dep=document.getElementById('resultados');
-  var trk=document.getElementById('trk'),vp=document.getElementById('vp');
-  var depPinned=false,maxX=0;
+  var trk=document.getElementById('trk');
+  var cards=[].slice.call(trk.querySelectorAll('.card-d'));
+  var pinned=false,maxX=0;
+  var S={m:0,mt:0,d:0,dt:0};
+  function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+  function ease(t){return t*t*(3-2*t)}
 
   function setModes(){
     pinned=desk.matches&&!reduce;
     metodo.classList.toggle('is-pinned',pinned);
     dep.classList.toggle('is-pinned',pinned);
-    depPinned=pinned;
-    if(!pinned){trk.style.transform='';}
-    steps.forEach(function(s){if(!pinned){} });
-    if(pinned){steps.forEach(function(s,i){s.classList.toggle('is-active',i===0)})}
+    if(!pinned){
+      steps.forEach(function(st){st.removeAttribute('style')});
+      trk.style.transform='';
+      cards.forEach(function(c){c.style.transform='';c.style.opacity=''});
+      railBtns.forEach(function(b){b.style.removeProperty('--f')});
+    }
     measure();
   }
   function measure(){
     vh=innerHeight;
-    if(depPinned){var pad=parseFloat(getComputedStyle(trk).paddingLeft)||0;maxX=Math.max(0,trk.scrollWidth-innerWidth+pad)}
+    if(pinned){var pad=parseFloat(getComputedStyle(trk).paddingLeft)||0;maxX=Math.max(0,trk.scrollWidth-innerWidth+pad)}
   }
   railBtns.forEach(function(b,i){b.addEventListener('click',function(){
     if(!pinned)return;
     var top=metodo.getBoundingClientRect().top+scrollY,span=metodo.offsetHeight-vh;
     scrollTo({top:top+span*((i+.5)/steps.length),behavior:reduce?'auto':'smooth'});
   })});
-  /* static mode: reveal visuals when in view */
   var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!pinned&&e.isIntersecting){e.target.classList.add('is-active')}})},{threshold:.35});
-  steps.forEach(function(s){sio.observe(s)});
+  steps.forEach(function(st){sio.observe(st)});
+
+  /* dossie reveal */
+  var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-view');dio.unobserve(e.target)}})},{threshold:.18});
+  [].slice.call(document.querySelectorAll('.dossie')).forEach(function(d,i){d.style.setProperty('--d',(i%2)*140+'ms');dio.observe(d)});
+
+  function applyPinned(){
+    var n=steps.length,edge=.12;
+    steps.forEach(function(st,i){
+      var l=S.m*n-i,a=0,y=0;
+      if(l>=0&&l<=1){
+        if(l<edge){a=i===0?1:ease(l/edge);if(i!==0)y=(1-a)*44}
+        else if(l>1-edge){a=i===n-1?1:ease((1-l)/edge);if(i!==n-1)y=-(1-a)*44}
+        else a=1;
+      }
+      st.style.opacity=a;
+      st.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';
+      st.style.visibility=a>.01?'visible':'hidden';
+      st.style.pointerEvents=a>.5?'auto':'none';
+      st.classList.toggle('is-active',a>.5);
+    });
+    var idx=Math.min(n-1,Math.floor(S.m*n));
+    railBtns.forEach(function(b,i){
+      b.classList.toggle('on',i===idx);
+      var f=i<idx?1:(i===idx?(S.m*n-idx):0);
+      b.style.setProperty('--f',clamp(f,0,1).toFixed(3));
+    });
+    trk.style.transform='translate3d('+(-S.d*maxX).toFixed(1)+'px,0,0)';
+    var cx=innerWidth/2;
+    cards.forEach(function(c){
+      var r=c.getBoundingClientRect();
+      if(r.right<-100||r.left>innerWidth+100)return;
+      var d=clamp(Math.abs((r.left+r.width/2)-cx)/(innerWidth*.62),0,1);
+      c.style.transform='scale('+(1-.07*d).toFixed(3)+')';
+      c.style.opacity=(1-.38*d).toFixed(3);
+    });
+  }
+  var raf=0;
+  function tick(){
+    raf=0;
+    if(!pinned)return;
+    S.m+=(S.mt-S.m)*.16;S.d+=(S.dt-S.d)*.16;
+    if(Math.abs(S.mt-S.m)<.0004)S.m=S.mt;
+    if(Math.abs(S.dt-S.d)<.0004)S.d=S.dt;
+    applyPinned();
+    if(S.m!==S.mt||S.d!==S.dt)raf=requestAnimationFrame(tick);
+  }
 
   /* scroll loop */
   var bar=document.getElementById('bar'),top=document.getElementById('top'),heroImg=document.getElementById('heroImg');
-  var floats=[].slice.call(document.querySelectorAll('.float'));
+  var floats=[].slice.call(document.querySelectorAll('.float,.pic'));
   var wa=document.getElementById('wa'),heroCta=document.getElementById('heroCta');
   var ticking=false;
   function frame(){
@@ -742,37 +838,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     bar.style.transform='scaleX('+(doc>0?y/doc:0)+')';
     top.classList.toggle('scrolled',y>30);
     if(!reduce&&y<vh*1.2&&heroImg){heroImg.style.transform='translate3d(0,'+(y*.07)+'px,0)'}
-    /* floats */
     if(!reduce){floats.forEach(function(f){
       var r=f.parentElement.getBoundingClientRect();
       if(r.bottom<-200||r.top>vh+200)return;
-      var c=(r.top+r.height/2)-vh/2, sp=parseFloat(f.dataset.speed), rot=parseFloat(f.dataset.rot||0);
+      var c=(r.top+r.height/2)-vh/2,sp=parseFloat(f.dataset.speed),rot=parseFloat(f.dataset.rot||0);
       f.style.transform='translate3d(0,'+(c*sp)+'px,0) rotate('+(rot+c*sp*.04)+'deg)';
     })}
-    /* manifesto words */
     if(words.length&&!reduce){
       var r2=mw.getBoundingClientRect();
       var p=Math.min(1,Math.max(0,(vh*.82-r2.top)/(r2.height+vh*.25)));
       var n=Math.round(p*words.length*1.05);
       words.forEach(function(w,i){w.classList.toggle('on',i<n)});
     }
-    /* method pin */
     if(pinned){
       var mr=metodo.getBoundingClientRect(),span=metodo.offsetHeight-vh;
-      var mp=Math.min(.999,Math.max(0,-mr.top/span));
-      var idx=Math.min(steps.length-1,Math.floor(mp*steps.length));
-      steps.forEach(function(s,i){s.classList.toggle('is-active',i===idx)});
-      railBtns.forEach(function(b,i){
-        b.classList.toggle('on',i===idx);
-        var f=i<idx?1:(i===idx?(mp*steps.length-idx):0);
-        b.style.setProperty('--f',Math.max(0,Math.min(1,f)));
-      });
-      /* testimonials pin */
+      S.mt=clamp(-mr.top/span,0,.9999);
       var dr=dep.getBoundingClientRect(),ds=dep.offsetHeight-vh;
-      var dp=Math.min(1,Math.max(0,-dr.top/ds));
-      trk.style.transform='translate3d('+(-dp*maxX)+'px,0,0)';
+      S.dt=clamp(-dr.top/ds,0,1);
+      if(!raf)raf=requestAnimationFrame(tick);
     }
-    /* whatsapp float */
     var hr=heroCta.getBoundingClientRect();
     var fin=document.getElementById('contato').getBoundingClientRect();
     var show=hr.bottom<0&&!(fin.top<vh*.4&&fin.top>-fin.height+vh*.2&&desk.matches);
@@ -784,6 +868,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   desk.addEventListener&&desk.addEventListener('change',function(){setModes();req()});
   addEventListener('load',function(){measure();req()});
   setModes();frame();
+  if(pinned){S.m=S.mt;S.d=S.dt;applyPinned()}
 })();
 </script>
 </body>
