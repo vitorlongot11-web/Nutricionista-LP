@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luis Miguel | Nutricionista Esportivo em Dourados-MS e online</title>
+<meta name="description" content="Nutrição esportiva para emagrecer sem passar fome e ganhar massa com estratégia. Atendimento presencial em Dourados-MS e online. Agende sua consulta.">
+<meta name="theme-color" content="#0A150D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#0A150D;
+  --bg2:#0F2418;
+  --bg3:#16301F;
+  --olive:#3F4A2B;
+  --sand:#F1ECE1;
+  --sand2:#E6DFCF;
+  --gold:#C9A66B;
+  --gold-soft:#E3CB9C;
+  --lime:#9BE3A8;
+  --ink:#0A150D;
+  --on-dark:#F1ECE1;
+  --on-dark-2:rgba(241,236,225,.7);
+  --on-light-2:rgba(10,21,13,.68);
+  --pad:clamp(20px,5vw,72px);
+  --max:1240px;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--on-dark);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:.005em}
+h2{font-size:clamp(2.5rem,5.6vw,4.7rem);text-transform:uppercase}
+h3{font-size:clamp(1.7rem,2.6vw,2.2rem);text-transform:uppercase}
+p{max-width:60ch}
+section{position:relative;overflow-x:clip}
+.light{background:var(--sand);color:var(--ink)}
+.light p{color:var(--on-light-2)}
+.dark p{color:var(--on-dark-2)}
+.dark{background:var(--bg)}
+
+/* progress + header */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:90;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transform:scaleX(0);transform-origin:0 50%}
+header.top{position:fixed;inset:0 0 auto 0;z-index:80;padding:14px 0;transition:background .35s,backdrop-filter .35s,padding .35s}
+header.top.scrolled{background:rgba(10,21,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 1px 0 rgba(201,166,107,.18)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:var(--display);font-size:1.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.logo span{font-size:.72rem;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:4px}
+nav.main{display:flex;gap:30px;font-size:.92rem;font-weight:600;color:var(--on-dark-2)}
+nav.main a{position:relative;padding:6px 0;transition:color .2s}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav.main a:hover{color:var(--on-dark)}
+nav.main a:hover::after{transform:scaleX(1)}
+@media (max-width:899px){nav.main{display:none}.logo b{font-size:1.4rem}.logo span{font-size:.62rem;white-space:nowrap}}
+
+/* buttons */
+.btn{white-space:nowrap;--bgc:var(--gold);--fg:#1a1306;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.8em;padding:1.05em 1.6em;border-radius:999px;background:var(--bgc);color:var(--fg);font-weight:800;font-size:1rem;letter-spacing:.005em;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s;box-shadow:0 10px 30px -10px rgba(201,166,107,.55)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 5.5s var(--ease) 1.8s infinite;z-index:-1}
+.btn svg{width:1.15em;height:1.15em;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(201,166,107,.7)}
+.btn:hover svg{transform:translateX(4px)}
+.btn.sm{padding:.75em 1.2em;font-size:.92rem}
+.btn.lg{padding:1.25em 2.1em;font-size:1.1rem}
+.btn.green{--bgc:var(--bg);--fg:var(--sand);box-shadow:0 10px 30px -12px rgba(10,21,13,.6)}
+.btn.green:hover{box-shadow:0 16px 36px -12px rgba(10,21,13,.7)}
+.btn.ghost{--bgc:transparent;--fg:var(--on-dark);box-shadow:inset 0 0 0 1px rgba(241,236,225,.35)}
+.btn.ghost::before{display:none}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@media (max-width:899px){.top .btn{padding:.7em 1.05em;font-size:.88rem}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 0;overflow:hidden;background:
+  radial-gradient(60% 55% at 78% 42%,rgba(201,166,107,.16),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,3vw,48px);align-items:end}
+.hero-copy{align-self:center;padding-bottom:clamp(30px,8vh,90px);position:relative;z-index:2}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600;color:var(--gold-soft);margin-bottom:22px}
+.hero .tag svg{width:18px;height:18px}
+h1{font-size:clamp(3.1rem,6.6vw,6.6rem);text-transform:uppercase;font-weight:900;line-height:.9}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
+h1 .ln span{display:block}
+h1 .gold{color:var(--gold)}
+.hero p.lead{margin-top:26px;font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:46ch;color:var(--on-dark-2)}
+.hero .cta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}
+.proof{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--on-dark-2)}
+.stars{display:flex;gap:2px;color:var(--gold)}
+.stars svg{width:17px;height:17px}
+.proof b{color:var(--on-dark);font-weight:700}
+.hero-photo{position:relative;justify-self:end;width:min(700px,112%);margin-right:-4%;aspect-ratio:1122/1402}
+.hero-photo img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 66%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 66%,transparent);mask-composite:intersect;will-change:transform}
+.js .hero h1 .ln span{transform:translateY(105%);animation:rise 1s var(--ease) forwards}
+.js .hero h1 .ln:nth-child(1) span{animation-delay:.15s}
+.js .hero h1 .ln:nth-child(2) span{animation-delay:.3s}
+.js .hero h1 .ln:nth-child(3) span{animation-delay:.45s}
+.js .hero .fade{opacity:0;transform:translateY(16px);animation:up .9s var(--ease) forwards}
+.js .hero .fade.d1{animation-delay:.7s}.js .hero .fade.d2{animation-delay:.85s}.js .hero .fade.d3{animation-delay:1s}
+.js .hero-photo{opacity:0;transform:scale(1.04);animation:photo 1.4s var(--ease) .2s forwards}
+@keyframes rise{to{transform:none}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes photo{to{opacity:1;transform:none}}
+@media (max-width:899px){
+  .hero{padding-top:96px;align-items:flex-start}
+  .hero .wrap{grid-template-columns:1fr;gap:0}
+  .hero-copy{padding-bottom:0}
+  .hero-photo{justify-self:center;width:min(440px,94%);margin-top:-6px}
+  .hero .cta-row .btn{width:100%}
+}
+
+/* marquee */
+.marquee{background:var(--bg2);border-block:1px solid rgba(201,166,107,.2);overflow:hidden;padding:18px 0}
+.marquee .track{display:flex;width:max-content;animation:slide 38s linear infinite}
+.marquee .item{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--display);font-weight:700;font-size:1.55rem;text-transform:uppercase;letter-spacing:.05em;color:var(--on-dark-2);white-space:nowrap}
+.marquee .item svg{width:12px;height:12px;color:var(--gold);flex:none}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{padding:clamp(70px,10vw,140px) 0}
+.stats .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,6vw,90px);align-items:end}
+.stats h2{max-width:11ch}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:8px clamp(10px,2vw,28px) 8px 0;border-left:1px solid rgba(10,21,13,.18);padding-left:clamp(14px,2vw,28px)}
+.stat .n{font-family:var(--display);font-weight:900;font-size:clamp(3rem,6.6vw,6rem);line-height:.9;letter-spacing:-.01em;color:var(--ink)}
+.stat .n sup{font-size:.4em;vertical-align:top;margin-left:2px;color:var(--olive)}
+.stat p{font-size:.95rem;line-height:1.4;margin-top:10px;color:var(--on-light-2)}
+@media (max-width:899px){.stats .wrap{grid-template-columns:1fr}.stats h2{max-width:none}}
+@media (max-width:520px){.stat-row{grid-template-columns:1fr}.stat{border-left:0;border-top:1px solid rgba(10,21,13,.18);padding:16px 0}}
+
+/* manifesto */
+.manifesto{padding:clamp(90px,14vw,200px) 0;overflow:hidden}
+.manifesto .words{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,5.6vw,5rem);line-height:1;max-width:19ch;position:relative;z-index:2}
+.manifesto .words span{opacity:.22;transition:opacity .35s,color .35s}
+.manifesto .words span.on{opacity:1}
+.manifesto .words span.hl.on{color:var(--gold)}
+.manifesto .sub{margin-top:36px;position:relative;z-index:2;max-width:48ch}
+.float{position:absolute;pointer-events:none;will-change:transform;z-index:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.float img{width:100%;height:auto}
+@media (max-width:899px){.manifesto .float.hide-m{display:none}.manifesto .words{opacity:1}}
+
+/* method */
+.metodo{background:var(--bg);padding:clamp(70px,9vw,130px) 0}
+.metodo .head{margin-bottom:clamp(30px,5vw,60px)}
+.metodo .head h2{max-width:13ch}
+.steps{display:grid;gap:clamp(40px,7vw,70px)}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.step .txt .no{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--gold);letter-spacing:.08em}
+.step .txt h3{font-size:clamp(2.1rem,4vw,3.3rem);margin:6px 0 14px}
+.step .txt p{max-width:44ch}
+.viz{position:relative;aspect-ratio:1/.82;max-width:520px;width:100%;justify-self:end;padding:1px;background:linear-gradient(135deg,rgba(201,166,107,.75),rgba(201,166,107,.06) 45%,rgba(201,166,107,.5));clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.viz-in{position:absolute;inset:1px;background:linear-gradient(160deg,var(--bg3),var(--bg2));clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.viz small{font-size:.78rem;color:var(--gold-soft);font-weight:600;letter-spacing:.04em}
+/* viz 1 */
+.row-bar{display:grid;gap:8px}
+.row-bar span{font-size:.95rem;font-weight:600;color:var(--on-dark)}
+.row-bar i{display:block;height:6px;border-radius:6px;background:rgba(241,236,225,.1);overflow:hidden}
+.row-bar i b{display:block;height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--lime));transform-origin:left;transition:transform 1.1s var(--ease)}
+.js .step:not(.is-active) .row-bar i b{transform:scaleX(0)}
+.row-bar:nth-child(2) i b{transition-delay:.12s}.row-bar:nth-child(3) i b{transition-delay:.24s}.row-bar:nth-child(4) i b{transition-delay:.36s}.row-bar:nth-child(5) i b{transition-delay:.48s}
+/* svg viz */
+.viz svg{width:100%;height:auto;max-height:100%}
+.donut circle.seg{fill:none;stroke-width:22;transition:stroke-dasharray 1.4s var(--ease)}
+.js .step:not(.is-active) .donut circle.seg{stroke-dasharray:0 440!important}
+.dn-t{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.06em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--on-dark-2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.line-path{stroke-dasharray:520;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s var(--ease)}
+.js .step:not(.is-active) .line-path{stroke-dashoffset:520}
+.pt{transition:opacity .4s,transform .5s var(--ease);transform-origin:center;transform-box:fill-box}
+.js .step:not(.is-active) .pt{opacity:0;transform:scale(0)}
+.pt:nth-of-type(1){transition-delay:.5s}.pt:nth-of-type(2){transition-delay:.9s}.pt:nth-of-type(3){transition-delay:1.3s}.pt:nth-of-type(4){transition-delay:1.7s}
+.ring{fill:none;stroke-width:14;stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease)}
+.js .step:not(.is-active) .ring{stroke-dashoffset:440}
+.tick{stroke-dasharray:80;stroke-dashoffset:0;transition:stroke-dashoffset .8s var(--ease) 1.2s}
+.js .step:not(.is-active) .tick{stroke-dashoffset:80}
+.viz .center{display:grid;place-items:center;gap:12px;text-align:center}
+
+/* pinned mode (desktop) */
+.metodo.is-pinned{padding:0;height:420vh}
+.metodo.is-pinned .sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:104px 0 34px}
+.metodo.is-pinned .head{margin-block:0}
+.metodo.is-pinned .head h2{font-size:clamp(2.2rem,4vw,3.6rem);max-width:none}
+.metodo.is-pinned .steps{position:relative;display:block}
+.metodo.is-pinned .step{position:absolute;inset:0 var(--pad);opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .6s}
+.metodo.is-pinned .step.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease) .15s,transform .7s var(--ease) .15s,visibility 0s}
+.rail{display:none}
+.metodo.is-pinned .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.rail button{text-align:left;padding-top:14px;font-weight:700;font-size:.95rem;color:var(--on-dark-2);position:relative;transition:color .3s}
+.rail button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(241,236,225,.14)}
+.rail button::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--gold);transform:scaleX(var(--f,0));transform-origin:left}
+.rail button.on{color:var(--on-dark)}
+@media (max-width:899px){
+  .step{grid-template-columns:1fr}
+  .viz{justify-self:stretch;max-width:none;aspect-ratio:1/.72}
+}
+
+/* dossie */
+.paraquem{padding:clamp(70px,10vw,140px) 0}
+.paraquem .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,56px)}
+.paraquem .head h2{max-width:12ch}
+.paraquem .head p{max-width:38ch}
+.grid-d{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,24px)}
+.dossie{--r:0deg;position:relative;padding:1px;background:linear-gradient(135deg,rgba(201,166,107,.85),rgba(201,166,107,.08) 42%,rgba(201,166,107,.55));clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);transition:transform .45s var(--ease)}
+.dossie:hover{transform:translateY(-6px)}
+.dossie .in{position:relative;height:100%;min-height:330px;padding:clamp(24px,3vw,38px);background:linear-gradient(165deg,var(--bg3),var(--bg2) 60%);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%);overflow:hidden;display:flex;flex-direction:column;color:var(--on-dark)}
+.dossie .in::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(227,203,156,.14) 50%,transparent 65%);transform:translateX(-110%);transition:transform .9s var(--ease);pointer-events:none}
+.dossie:hover .in::after{transform:translateX(110%)}
+.dossie .ico{width:46px;height:46px;color:var(--gold);margin-bottom:auto}
+.dossie h3{margin-top:30px;color:var(--on-dark);max-width:12ch}
+.dossie p{color:var(--on-dark-2);margin-top:10px;max-width:34ch;font-size:1rem}
+.dossie .go{margin-top:22px;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--gold-soft)}
+.dossie .go svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.dossie .go:hover svg{transform:translateX(5px)}
+.dossie .pic{position:absolute;pointer-events:none;transition:transform .7s var(--ease);filter:drop-shadow(0 20px 24px rgba(0,0,0,.5))}
+.dossie:hover .pic{transform:translateY(-8px) rotate(var(--r))}
+.d1{grid-column:span 7}.d2{grid-column:span 5}.d3{grid-column:span 5}.d4{grid-column:span 7}
+.d1 .pic{width:min(330px,50%);right:-5%;top:-3%;--r:-6deg}
+.d2 .pic{width:130px;right:2%;top:5%;--r:8deg}
+.d3 .pic{width:140px;right:0;top:3%;--r:-8deg}
+.d4 .pic{width:200px;right:-2%;top:-4%;--r:6deg}
+@media (max-width:899px){.d1,.d2,.d3,.d4{grid-column:span 12}.dossie .in{min-height:330px}.d1 .pic{width:210px}.d4 .pic{width:150px}}
+
+/* about */
+.sobre{padding:clamp(70px,10vw,140px) 0;background:linear-gradient(180deg,var(--bg),#08110A)}
+.sobre .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,7vw,110px);align-items:center}
+.portrait{position:relative;max-width:460px;justify-self:center;width:100%}
+.portrait::before{content:"";position:absolute;inset:26px -22px -22px 22px;border:1px solid rgba(201,166,107,.55)}
+.portrait .frame{position:relative;aspect-ratio:3/4.1;overflow:hidden;background:#1a1d1a}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:contrast(1.04)}
+.portrait .badge{position:absolute;left:-14px;bottom:30px;z-index:2;background:var(--gold);color:#1a1306;padding:12px 18px;font-weight:800;font-size:.88rem;line-height:1.25;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.sobre h2{margin-bottom:22px;max-width:12ch}
+.sobre p+p{margin-top:16px}
+.creds{margin-top:30px;display:grid;gap:14px;max-width:520px}
+.creds li{list-style:none;display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(241,236,225,.12);font-weight:600}
+.creds li:last-child{border-bottom:1px solid rgba(241,236,225,.12)}
+.creds svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:2px}
+.creds small{display:block;font-weight:500;color:var(--on-dark-2);font-size:.9rem}
+@media (max-width:899px){.sobre .wrap{grid-template-columns:1fr}.portrait{max-width:380px;margin-right:22px}}
+
+/* testimonials */
+.dep{background:var(--sand2);color:var(--ink);padding:clamp(70px,10vw,130px) 0}
+.dep .head{display:flex;justify-content:space-between;align-items:end;gap:26px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,50px)}
+.dep .head h2{max-width:12ch}
+.dep .head .score{display:flex;align-items:center;gap:16px}
+.dep .score b{font-family:var(--display);font-size:4.4rem;font-weight:900;line-height:.85}
+.dep .score span{font-size:.95rem;color:var(--on-light-2);line-height:1.35}
+.dep .score .stars{margin-bottom:4px}
+.viewport{overflow:hidden}
+.track-d{display:flex;gap:clamp(14px,2vw,24px);will-change:transform}
+.card-d{flex:0 0 min(420px,84vw);background:#FBF8F1;padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;gap:18px;min-height:340px;position:relative;box-shadow:0 20px 40px -26px rgba(10,21,13,.45);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.card-d::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold),var(--olive))}
+.card-d q{quotes:none;font-size:1.12rem;line-height:1.55;font-weight:600;color:var(--ink);flex:1}
+.card-d .who{display:flex;align-items:center;gap:14px;padding-top:16px;border-top:1px solid rgba(10,21,13,.12)}
+.card-d .av{width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.3rem}
+.card-d .who b{display:block;font-size:.98rem;line-height:1.2}
+.card-d .who span{font-size:.82rem;color:var(--on-light-2)}
+.dep:not(.is-pinned) .viewport{scroll-padding-left:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 10px;scrollbar-width:none}
+.dep:not(.is-pinned) .viewport::-webkit-scrollbar{display:none}
+.dep:not(.is-pinned) .card-d{scroll-snap-align:start}
+.dep.is-pinned{padding:0;height:300vh}
+.dep.is-pinned .sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:0}
+.dep.is-pinned .track-d{padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+
+/* faq */
+.faq{padding:clamp(70px,10vw,140px) 0}
+.faq .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,100px);align-items:start}
+.faq h2{max-width:11ch;margin-bottom:22px}
+.faq .steps-c{margin-top:30px;display:grid;gap:18px}
+.faq .steps-c div{display:flex;gap:16px;align-items:flex-start}
+.faq .steps-c svg{width:26px;height:26px;flex:none;color:var(--olive);margin-top:2px}
+.faq .steps-c b{display:block;font-size:1.02rem;line-height:1.3}
+.faq .steps-c span{font-size:.95rem;color:var(--on-light-2);line-height:1.5}
+details{border-top:1px solid rgba(10,21,13,.18)}
+details:last-of-type{border-bottom:1px solid rgba(10,21,13,.18)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:1.1rem;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:34px;height:34px;border-radius:50%;border:1px solid rgba(10,21,13,.3);display:grid;place-items:center;flex:none;transition:transform .35s var(--ease),background .3s,color .3s}
+summary .pm svg{width:14px;height:14px}
+details[open] summary .pm{transform:rotate(45deg);background:var(--bg);color:var(--sand);border-color:var(--bg)}
+details .ans{padding:0 0 24px;max-width:56ch;animation:open .5s var(--ease)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:899px){.faq .wrap{grid-template-columns:1fr}}
+
+/* final cta */
+.final{padding:clamp(80px,11vw,150px) 0 clamp(50px,7vw,90px);overflow:hidden;background:
+ radial-gradient(70% 60% at 50% 0%,rgba(201,166,107,.18),transparent 70%),var(--bg)}
+.final .center{text-align:center;position:relative;z-index:2}
+.final h2{font-size:clamp(2.8rem,7.6vw,6.8rem);max-width:15ch;margin-inline:auto}
+.final .center p{margin:22px auto 34px;max-width:46ch}
+.final .btn{margin-inline:auto}
+.contact{position:relative;z-index:2;margin-top:clamp(56px,8vw,100px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(20px,3vw,40px);align-items:stretch}
+.info{display:grid;gap:0;align-content:start}
+.info div{padding:20px 0;border-top:1px solid rgba(241,236,225,.14)}
+.info div:last-child{border-bottom:1px solid rgba(241,236,225,.14)}
+.info small{display:block;font-size:.82rem;color:var(--gold);font-weight:700;margin-bottom:4px}
+.info b,.info a{font-size:1.15rem;font-weight:600;line-height:1.4}
+.info a:hover{color:var(--gold-soft)}
+.map{min-height:340px;border:1px solid rgba(201,166,107,.35);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px;background:
+  radial-gradient(circle at 50% 42%,rgba(201,166,107,.2),transparent 55%),
+  linear-gradient(rgba(241,236,225,.05) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(241,236,225,.05) 1px,transparent 1px) 0 0/44px 44px,var(--bg2);transition:border-color .3s}
+.map:hover{border-color:var(--gold)}
+.map .pin{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1306;box-shadow:0 0 0 12px rgba(201,166,107,.16),0 0 0 28px rgba(201,166,107,.07)}
+.map .pin svg{width:36px;height:36px}
+.map .mt{font-size:1rem;color:var(--on-dark-2);line-height:1.5}
+.map .mt b{display:block;color:var(--on-dark);font-family:var(--display);font-size:1.9rem;text-transform:uppercase;line-height:1.1}
+@media (max-width:899px){.contact{grid-template-columns:1fr}.final .btn{width:100%}}
+
+footer{background:#060d08;padding:30px 0 96px;font-size:.88rem;color:var(--on-dark-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* floating whatsapp */
+.wa{position:fixed;z-index:85;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:#25D366;color:#06260f;font-weight:800;font-size:.95rem;box-shadow:0 14px 34px -10px rgba(37,211,102,.6),0 0 0 1px rgba(0,0,0,.08);transform:translateY(140%);opacity:0;transition:transform .5s var(--ease),opacity .4s}
+.wa.show{transform:none;opacity:1}
+.wa svg{width:24px;height:24px}
+.wa:hover{filter:brightness(1.05)}
+@media (max-width:899px){
+  .wa{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:center;padding:16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .hero h1 .ln span,.js .hero .fade,.js .hero-photo{transform:none;opacity:1}
+  .marquee .track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a href="#inicio" class="logo" aria-label="Luis Miguel, nutricionista esportivo"><b>Luis Miguel</b><span>Nutrição esportiva</span></a>
+    <nav class="main" aria-label="Principal">
+      <a href="#metodo">Método</a>
+      <a href="#para-quem">Para quem</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn sm" data-wa="Olá, Luis! Vim pelo site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Agendar consulta
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- HERO -->
+<section class="hero dark">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="tag fade d1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Dourados-MS, presencial e online
+      </div>
+      <h1>
+        <span class="ln"><span>Emagreça</span></span>
+        <span class="ln"><span>com ciência.</span></span>
+        <span class="ln gold"><span>Fique forte.</span></span>
+      </h1>
+      <p class="lead fade d2">Nutrição esportiva para quem quer perder gordura sem passar fome ou ganhar massa com estratégia. Plano individual, acompanhado de perto até o resultado aparecer.</p>
+      <div class="cta-row fade d3">
+        <a class="btn lg" data-wa="Olá, Luis! Vim pelo site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener" id="heroCta">Quero agendar minha consulta
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="proof">
+          <div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path id="st" d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.5l-6 3.4 1.3-6.7-5-4.7 6.8-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><use href="#st"/></svg></div>
+          <span><b>5,0 no Google</b><br>51 avaliações de pacientes</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img id="heroImg" src="img/hero.webp" width="1122" height="1402" alt="Nutricionista Luis Miguel de braços cruzados, cercado de alimentos e halteres" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="mq"></div>
+</div>
+
+<!-- STATS -->
+<section class="stats light" id="resultados-num">
+  <div class="wrap">
+    <h2>Resultado que você consegue manter.</h2>
+    <div>
+      <div class="stat-row">
+        <div class="stat"><div class="n"><span data-count="5" data-dec="1">5,0</span></div><p>de nota média no Google</p></div>
+        <div class="stat"><div class="n"><span data-count="51">51</span></div><p>avaliações de pacientes reais</p></div>
+        <div class="stat"><div class="n"><span data-count="3.7" data-dec="1">3,7</span><sup>mil</sup></div><p>pessoas acompanham no Instagram</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto dark">
+  <div class="float hide-m" data-speed="-.12" data-rot="-14" style="width:min(250px,18vw);left:-7%;top:2%"><img src="img/brocolis.webp" alt=""></div>
+  <div class="float" data-speed=".16" data-rot="12" style="width:min(220px,16vw);right:-2%;top:22%"><img src="img/halter.webp" alt=""></div>
+  <div class="float hide-m" data-speed="-.2" data-rot="20" style="width:min(86px,6vw);right:22%;top:6%"><img src="img/tomate1.webp" alt=""></div>
+  <div class="float" data-speed=".1" data-rot="-10" style="width:min(180px,13vw);right:8%;bottom:6%"><img src="img/limao.webp" alt=""></div>
+  <div class="float hide-m" data-speed="-.08" data-rot="8" style="width:min(80px,5.5vw);left:10%;bottom:8%"><img src="img/tomate3.webp" alt=""></div>
+  <div class="wrap">
+    <p class="words reveal-words" style="max-width:19ch;color:var(--on-dark)">Dieta que dura quinze dias não é plano. <em style="font-style:normal" class="hl-wrap">É pausa.</em> Aqui o plano é feito para a sua rotina, o seu treino e o seu objetivo.</p>
+    <p class="sub">Você não recebe uma folha pronta e some. Cada ajuste é acompanhado até o resultado ficar, e continuar ficando.</p>
+  </div>
+</section>
+
+<!-- METODO -->
+<section class="metodo dark" id="metodo">
+  <div class="sticky">
+    <div class="wrap head"><h2>Como o acompanhamento funciona</h2></div>
+    <div class="wrap steps" id="steps">
+
+      <article class="step">
+        <div class="txt">
+          <div class="no">Etapa 1 de 4</div>
+          <h3>Avaliação completa</h3>
+          <p>Antes de montar qualquer plano, entendo quem você é: histórico, rotina, horários, treino e objetivo. É daqui que sai uma dieta que cabe na sua vida.</p>
+        </div>
+        <div class="viz"><div class="viz-in">
+          <small>Ficha de avaliação</small>
+          <div class="row-bar"><span>Histórico de saúde</span><i><b></b></i></div>
+          <div class="row-bar"><span>Rotina e horários</span><i><b></b></i></div>
+          <div class="row-bar"><span>Treino</span><i><b></b></i></div>
+          <div class="row-bar"><span>Objetivo</span><i><b></b></i></div>
+        </div></div>
+      </article>
+
+      <article class="step">
+        <div class="txt">
+          <div class="no">Etapa 2 de 4</div>
+          <h3>Plano sob medida</h3>
+          <p>Um cardápio bem elaborado e diversificado, com proteínas, carboidratos e gorduras calculados para o seu objetivo, seja perder gordura ou ganhar massa.</p>
+        </div>
+        <div class="viz"><div class="viz-in">
+          <small>Distribuição do plano</small>
+          <div class="center">
+            <svg class="donut" viewBox="0 0 200 200" role="img" aria-label="Gráfico ilustrativo de macronutrientes">
+              <g transform="rotate(-90 100 100)">
+                <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(241,236,225,.08)" stroke-width="22"/>
+                <circle class="seg" cx="100" cy="100" r="70" stroke="#C9A66B" style="stroke-dasharray:140 440;stroke-dashoffset:0"/>
+                <circle class="seg" cx="100" cy="100" r="70" stroke="#9BE3A8" style="stroke-dasharray:190 440;stroke-dashoffset:-144"/>
+                <circle class="seg" cx="100" cy="100" r="70" stroke="#5E7A45" style="stroke-dasharray:100 440;stroke-dashoffset:-338"/>
+              </g>
+              <text x="100" y="106" text-anchor="middle" fill="#F1ECE1" class="dn-t">SEU PLANO</text>
+            </svg>
+            <div class="legend"><span><i style="background:#C9A66B"></i>Proteína</span><span><i style="background:#9BE3A8"></i>Carboidrato</span><span><i style="background:#5E7A45"></i>Gordura boa</span></div>
+          </div>
+        </div></div>
+      </article>
+
+      <article class="step">
+        <div class="txt">
+          <div class="no">Etapa 3 de 4</div>
+          <h3>Ajustes constantes</h3>
+          <p>Seu corpo muda, então o plano muda junto. Estou presente para orientar e ajustar quando for preciso, não só no dia da consulta.</p>
+        </div>
+        <div class="viz"><div class="viz-in">
+          <small>Evolução acompanhada</small>
+          <svg viewBox="0 0 300 150" role="img" aria-label="Gráfico ilustrativo de evolução">
+            <g stroke="rgba(241,236,225,.1)"><path d="M10 30h280M10 75h280M10 120h280"/></g>
+            <path class="line-path" d="M14 28 C60 34 80 60 110 70 S170 96 200 100 S260 118 288 122" fill="none" stroke="#C9A66B" stroke-width="3.5" stroke-linecap="round"/>
+            <circle class="pt" cx="14" cy="28" r="5" fill="#F1ECE1"/>
+            <circle class="pt" cx="110" cy="70" r="5" fill="#F1ECE1"/>
+            <circle class="pt" cx="200" cy="100" r="5" fill="#F1ECE1"/>
+            <circle class="pt" cx="288" cy="122" r="7" fill="#9BE3A8"/>
+          </svg>
+          <div class="legend"><span><i style="background:#F1ECE1"></i>Cada ajuste</span><span><i style="background:#9BE3A8"></i>Seu objetivo</span></div>
+        </div></div>
+      </article>
+
+      <article class="step">
+        <div class="txt">
+          <div class="no">Etapa 4 de 4</div>
+          <h3>Resultado que fica</h3>
+          <p>O objetivo é um corpo novo que você consiga manter, com hábitos que seguem com você depois que a dieta acaba.</p>
+        </div>
+        <div class="viz"><div class="viz-in">
+          <small>Hábito consolidado</small>
+          <div class="center">
+            <svg viewBox="0 0 200 200" width="190" role="img" aria-label="Anel de progresso completo">
+              <g transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="70" fill="none" stroke="rgba(241,236,225,.08)" stroke-width="14"/>
+              <circle class="ring" cx="100" cy="100" r="70" stroke="#C9A66B"/></g>
+              <path class="tick" d="M70 104l22 22 40-46" fill="none" stroke="#9BE3A8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div></div>
+      </article>
+
+    </div>
+    <div class="wrap"><div class="rail" id="rail">
+      <button type="button">Avaliação</button><button type="button">Plano</button><button type="button">Ajustes</button><button type="button">Resultado</button>
+    </div></div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="paraquem light" id="para-quem">
+  <div class="wrap">
+    <div class="head">
+      <h2>Qual é o seu objetivo?</h2>
+      <p>Quatro caminhos, todos com plano individual. Escolha o seu e fale direto com o Luis.</p>
+    </div>
+    <div class="grid-d">
+
+      <article class="dossie d1"><div class="in">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6c6 7 10 12 10 19a10 10 0 0 1-20 0c0-4 2-7 5-10 .5 3 2 5 4 6 1-5-1-10 1-15z"/><path d="M20 36c0-3 2-4 4-6 2 2 4 3 4 6"/></svg>
+        <img class="pic" src="img/salmao.webp" alt="" loading="lazy">
+        <h3>Emagrecimento sustentável</h3>
+        <p>Perca gordura sem passar fome e sem efeito sanfona, com um plano que cabe na sua rotina.</p>
+        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta para emagrecimento." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero emagrecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></article>
+
+      <article class="dossie d2"><div class="in">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v8M12 15v18M36 15v18M42 20v8M12 24h24"/></svg>
+        <img class="pic" src="img/halter.webp" alt="" loading="lazy">
+        <h3>Hipertrofia</h3>
+        <p>Calorias e proteínas calculadas para ganhar massa magra de acordo com o seu treino.</p>
+        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta para hipertrofia." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero ganhar massa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></article>
+
+      <article class="dossie d3"><div class="in">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 5L11 27h11l-3 16 18-24H26z"/></svg>
+        <img class="pic" src="img/abacate.webp" alt="" loading="lazy">
+        <h3>Performance esportiva</h3>
+        <p>Alimentação para render mais no treino e na competição, e se recuperar melhor.</p>
+        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta de nutrição esportiva." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero render mais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></article>
+
+      <article class="dossie d4"><div class="in">
+        <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>
+        <img class="pic" src="img/brocolis.webp" alt="" loading="lazy">
+        <h3>Acompanhamento online</h3>
+        <p>Atendimento de onde você estiver, com os mesmos ajustes constantes de quem consulta no consultório.</p>
+        <a class="go" data-wa="Olá, Luis! Vim pelo site e quero agendar uma consulta online." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero consultar online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div></article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre dark" id="sobre">
+  <div class="wrap">
+    <div class="portrait">
+      <div class="frame"><img src="img/suit.webp" alt="Luis Miguel, nutricionista esportivo, de terno" loading="lazy"></div>
+      <div class="badge">Nutricionista<br>esportivo</div>
+    </div>
+    <div>
+      <h2>Quem vai cuidar do seu resultado</h2>
+      <p>Sou o Luis Miguel, especialista em emagrecimento e hipertrofia. Meu trabalho é emagrecer de forma sustentável e inteligente, com ciência de verdade e sem fórmulas prontas.</p>
+      <p>Atendo em Dourados-MS e online, e acompanho cada paciente de perto para ajustar o plano sempre que for preciso.</p>
+      <ul class="creds">
+        <!-- TODO: trocar pelos dados reais do Luis (CRN e formação) -->
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div>CRN-0 00000<small>Nutricionista esportivo</small></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div>Especialista em emagrecimento e hipertrofia<small>Plano individual para cada objetivo</small></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><div>Presencial em Dourados-MS e online<small>Mesmo acompanhamento nos dois formatos</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="dep" id="resultados">
+  <div class="sticky">
+    <div class="wrap head">
+      <h2>Quem acompanha, recomenda</h2>
+      <div class="score">
+        <b>5,0</b>
+        <span><span class="stars" style="display:flex"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><use href="#st"/></svg></span>51 avaliações no Google</span>
+      </div>
+    </div>
+    <div class="viewport" id="vp"><div class="track-d" id="trk">
+      <article class="card-d"><q>Minha experiência está sendo excelente! A dieta é maravilhosa, muito bem elaborada e diversificada, o que facilita muito manter a constância no dia a dia.</q><div class="who"><div class="av">L</div><div><b>Leandro Lima</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d"><q>Meu melhor resultado até hoje foi com esse acompanhamento nutricional. Superou minhas expectativas.</q><div class="who"><div class="av">P</div><div><b>Patricia Lenis</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d"><q>Atendimento personalizado e acompanhamento constante, sempre presente, ajustando e orientando quando necessário.</q><div class="who"><div class="av">P</div><div><b>Priscilla Nishi</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d"><q>Faço acompanhamento nutricional online e estou gostando muito dos resultados.</q><div class="who"><div class="av">G</div><div><b>Paciente online</b><span>Avaliação no Google</span></div></div></article>
+      <article class="card-d" style="background:var(--bg);color:var(--on-dark);justify-content:center;gap:22px"><q style="color:var(--on-dark);font-family:var(--display);font-size:2.4rem;line-height:1;text-transform:uppercase;font-weight:800">O próximo resultado pode ser o seu.</q><a class="btn green" style="--bgc:var(--gold);--fg:#1a1306;align-self:flex-start" data-wa="Olá, Luis! Vi os depoimentos no site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Agendar consulta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+    </div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq light" id="faq">
+  <div class="wrap">
+    <div>
+      <h2>Como é a primeira consulta</h2>
+      <p>Simples e direta. Você manda uma mensagem, escolhe um horário e começamos pela avaliação.</p>
+      <div class="steps-c">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><p><b>Você chama no WhatsApp</b><span>Escolha presencial ou online e o melhor horário.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><p><b>Fazemos sua avaliação</b><span>Histórico, rotina, treino e objetivo.</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p><b>Você recebe seu plano</b><span>E o acompanhamento começa.</span></p></div>
+      </div>
+    </div>
+    <div>
+      <details><summary>Serve para quem não treina? <span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary><div class="ans"><p>Sim. O plano parte do seu objetivo e da sua rotina, treine você ou não.</p></div></details>
+      <details><summary>Vou passar fome? <span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary><div class="ans"><p>Não. O cardápio é diversificado e pensado para você conseguir manter no dia a dia, sem sofrimento.</p></div></details>
+      <details><summary>A consulta pode ser online? <span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary><div class="ans"><p>Sim. O atendimento é presencial em Dourados-MS e online, com o mesmo acompanhamento.</p></div></details>
+      <details><summary>Tem acompanhamento depois da consulta? <span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary><div class="ans"><p>Sim. O acompanhamento constante é o centro do trabalho: o plano é ajustado conforme você evolui.</p></div></details>
+      <details><summary>Atende emagrecimento e ganho de massa? <span class="pm"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg></span></summary><div class="ans"><p>Sim. Emagrecimento e hipertrofia são as duas especialidades do Luis.</p></div></details>
+      <div style="margin-top:34px"><a class="btn green lg" data-wa="Olá, Luis! Vim pelo site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Agendar minha consulta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final dark" id="contato">
+  <div class="float hide-m" data-speed="-.14" data-rot="-16" style="width:min(300px,20vw);left:-4%;top:10%"><img src="img/salmao.webp" alt=""></div>
+  <div class="float" data-speed=".14" data-rot="14" style="width:min(240px,17vw);right:-3%;top:6%"><img src="img/abacate.webp" alt=""></div>
+  <div class="float hide-m" data-speed=".2" data-rot="22" style="width:min(80px,6vw);left:14%;top:50%"><img src="img/tomate2.webp" alt=""></div>
+  <div class="float hide-m" data-speed="-.1" data-rot="-8" style="width:min(160px,11vw);right:7%;top:44%"><img src="img/limao.webp" alt=""></div>
+  <div class="wrap">
+    <div class="center">
+      <h2>Seu próximo resultado começa numa conversa.</h2>
+      <p>Chame no WhatsApp, escolha presencial ou online e agende sua consulta com o Luis Miguel.</p>
+      <a class="btn lg" data-wa="Olá, Luis! Vim pelo site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener">Quero agendar minha consulta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="contact">
+      <div class="info">
+        <div><small>Endereço</small><b>R. Monte Alegre, 1560, Centro<br>Dourados-MS, 79824-070</b></div>
+        <div><small>WhatsApp</small><a href="https://wa.me/5567992350494" target="_blank" rel="noopener">(67) 99235-0494</a></div>
+        <div><small>Instagram</small><a href="https://www.instagram.com/nutriluismiguel" target="_blank" rel="noopener">@nutriluismiguel</a></div>
+        <div><small>Atendimento</small><b>Presencial e online</b></div>
+      </div>
+      <a class="map" href="https://www.google.com/maps/place/Nutricionista+Luis+Miguel/@-22.2218577,-54.8157152,17z" target="_blank" rel="noopener" aria-label="Abrir o consultório no Google Maps">
+        <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+        <span class="mt"><b>Consultório no Centro</b>R. Monte Alegre, 1560, Dourados-MS</span>
+        <span class="btn sm">Abrir no Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>Luis Miguel, Nutricionista Esportivo. CRN-0 00000</span><span>Dourados-MS</span></div>
+</footer>
+
+<a class="wa" id="wa" data-wa="Olá, Luis! Vim pelo site e quero agendar minha consulta." href="https://wa.me/5567992350494" target="_blank" rel="noopener" aria-label="Agendar consulta pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>
+  <span>Agendar consulta</span>
+</a>
+
+<script>
+(function(){
+  var WA='5567992350494';
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.getAttribute('data-wa'));
+  });
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desk=matchMedia('(min-width: 900px)');
+  var vh=innerHeight;
+
+  /* marquee */
+  var items=['Emagrecimento sustentável','Hipertrofia','Nutrição esportiva','Online e presencial','Dourados-MS'];
+  var dia='<svg viewBox="0 0 12 12" fill="currentColor"><path d="M6 0l6 6-6 6-6-6z"/></svg>';
+  var one=items.map(function(t){return '<span class="item">'+t+dia+'</span>'}).join('');
+  document.getElementById('mq').innerHTML=one+one+one+one;
+
+  /* manifesto words */
+  var mw=document.querySelector('.reveal-words');
+  var words=[];
+  if(mw){
+    var nodes=[].slice.call(mw.childNodes), out='';
+    nodes.forEach(function(n){
+      if(n.nodeType===3){out+=n.textContent.split(/(\s+)/).map(function(w){return /\S/.test(w)?'<span>'+w+'</span>':w}).join('')}
+      else{out+=n.textContent.split(/(\s+)/).map(function(w){return /\S/.test(w)?'<span class="hl">'+w+'</span>':w}).join('')}
+    });
+    mw.innerHTML=out; words=[].slice.call(mw.querySelectorAll('span'));
+    if(reduce){words.forEach(function(w){w.classList.add('on')})}
+  }
+
+  /* counters */
+  function fmt(v,d){return v.toFixed(d).replace('.',',')}
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return; cio.unobserve(e.target);
+    var el=e.target,end=parseFloat(el.dataset.count),d=parseInt(el.dataset.dec||0,10);
+    if(reduce){el.textContent=fmt(end,d);return}
+    var t0=performance.now(),dur=1500;
+    (function step(t){var p=Math.min(1,(t-t0)/dur),k=1-Math.pow(1-p,3);el.textContent=fmt(end*k,d);if(p<1)requestAnimationFrame(step)})(t0);
+  })},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=fmt(0,parseInt(el.dataset.dec||0,10));cio.observe(el)});
+
+  /* method */
+  var metodo=document.getElementById('metodo');
+  var steps=[].slice.call(document.querySelectorAll('#steps .step'));
+  var railBtns=[].slice.call(document.querySelectorAll('#rail button'));
+  var pinned=false;
+  var dep=document.getElementById('resultados');
+  var trk=document.getElementById('trk'),vp=document.getElementById('vp');
+  var depPinned=false,maxX=0;
+
+  function setModes(){
+    pinned=desk.matches&&!reduce;
+    metodo.classList.toggle('is-pinned',pinned);
+    dep.classList.toggle('is-pinned',pinned);
+    depPinned=pinned;
+    if(!pinned){trk.style.transform='';}
+    steps.forEach(function(s){if(!pinned){} });
+    if(pinned){steps.forEach(function(s,i){s.classList.toggle('is-active',i===0)})}
+    measure();
+  }
+  function measure(){
+    vh=innerHeight;
+    if(depPinned){var pad=parseFloat(getComputedStyle(trk).paddingLeft)||0;maxX=Math.max(0,trk.scrollWidth-innerWidth+pad)}
+  }
+  railBtns.forEach(function(b,i){b.addEventListener('click',function(){
+    if(!pinned)return;
+    var top=metodo.getBoundingClientRect().top+scrollY,span=metodo.offsetHeight-vh;
+    scrollTo({top:top+span*((i+.5)/steps.length),behavior:reduce?'auto':'smooth'});
+  })});
+  /* static mode: reveal visuals when in view */
+  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!pinned&&e.isIntersecting){e.target.classList.add('is-active')}})},{threshold:.35});
+  steps.forEach(function(s){sio.observe(s)});
+
+  /* scroll loop */
+  var bar=document.getElementById('bar'),top=document.getElementById('top'),heroImg=document.getElementById('heroImg');
+  var floats=[].slice.call(document.querySelectorAll('.float'));
+  var wa=document.getElementById('wa'),heroCta=document.getElementById('heroCta');
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    var y=scrollY,doc=document.documentElement.scrollHeight-vh;
+    bar.style.transform='scaleX('+(doc>0?y/doc:0)+')';
+    top.classList.toggle('scrolled',y>30);
+    if(!reduce&&y<vh*1.2&&heroImg){heroImg.style.transform='translate3d(0,'+(y*.07)+'px,0)'}
+    /* floats */
+    if(!reduce){floats.forEach(function(f){
+      var r=f.parentElement.getBoundingClientRect();
+      if(r.bottom<-200||r.top>vh+200)return;
+      var c=(r.top+r.height/2)-vh/2, sp=parseFloat(f.dataset.speed), rot=parseFloat(f.dataset.rot||0);
+      f.style.transform='translate3d(0,'+(c*sp)+'px,0) rotate('+(rot+c*sp*.04)+'deg)';
+    })}
+    /* manifesto words */
+    if(words.length&&!reduce){
+      var r2=mw.getBoundingClientRect();
+      var p=Math.min(1,Math.max(0,(vh*.82-r2.top)/(r2.height+vh*.25)));
+      var n=Math.round(p*words.length*1.05);
+      words.forEach(function(w,i){w.classList.toggle('on',i<n)});
+    }
+    /* method pin */
+    if(pinned){
+      var mr=metodo.getBoundingClientRect(),span=metodo.offsetHeight-vh;
+      var mp=Math.min(.999,Math.max(0,-mr.top/span));
+      var idx=Math.min(steps.length-1,Math.floor(mp*steps.length));
+      steps.forEach(function(s,i){s.classList.toggle('is-active',i===idx)});
+      railBtns.forEach(function(b,i){
+        b.classList.toggle('on',i===idx);
+        var f=i<idx?1:(i===idx?(mp*steps.length-idx):0);
+        b.style.setProperty('--f',Math.max(0,Math.min(1,f)));
+      });
+      /* testimonials pin */
+      var dr=dep.getBoundingClientRect(),ds=dep.offsetHeight-vh;
+      var dp=Math.min(1,Math.max(0,-dr.top/ds));
+      trk.style.transform='translate3d('+(-dp*maxX)+'px,0,0)';
+    }
+    /* whatsapp float */
+    var hr=heroCta.getBoundingClientRect();
+    var fin=document.getElementById('contato').getBoundingClientRect();
+    var show=hr.bottom<0&&!(fin.top<vh*.4&&fin.top>-fin.height+vh*.2&&desk.matches);
+    wa.classList.toggle('show',show);
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',function(){setModes();req()});
+  desk.addEventListener&&desk.addEventListener('change',function(){setModes();req()});
+  addEventListener('load',function(){measure();req()});
+  setModes();frame();
+})();
+</script>
+</body>
+</html>
